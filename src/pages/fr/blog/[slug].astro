@@ -1,0 +1,12 @@
+---
+import BlogPost from "../../../views/BlogPost.astro";
+import { blogPaths } from "../../../i18n/content";
+
+export function getStaticPaths() {
+  return blogPaths("fr");
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPost post={post} />

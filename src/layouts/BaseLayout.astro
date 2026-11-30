@@ -2,6 +2,7 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { defaultOgImage, site } from "../data/site";
+import { defaultLang, getLangFromUrl, langs, languages, localePath, useTranslations } from "../i18n";
 import "../styles/global.css";
 
 interface Props {
@@ -11,19 +12,29 @@ interface Props {
 }
 
 const { title, description, image = defaultOgImage } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const alternates = langs.map((code) => ({
+  hreflang: languages[code].hreflang,
+  href: new URL(localePath(Astro.url.pathname, code), site.url).href,
+}));
+const xDefault = new URL(localePath(Astro.url.pathname, defaultLang), site.url).href;
 const ogImage = new URL(image, site.url).href;
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={languages[lang].hreflang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta property="og:locale" content={languages[lang].hreflang.replace("-", "_")} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -44,7 +55,7 @@ const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
   </head>
   <body class="min-h-screen bg-white-soft text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-mint focus:px-4 focus:py-2">
-      Skip to content
+      {t.skip}
     </a>
     <Header />
     <main id="main">
@@ -67,7 +78,8 @@ const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
       toggle?.addEventListener("click", () => {
         const open = mobileNav?.classList.toggle("hidden") === false;
         toggle.setAttribute("aria-expanded", String(open));
-        toggle.textContent = open ? "Close" : "Menu";
+        const el = toggle as HTMLElement;
+        el.textContent = (open ? el.dataset.labelClose : el.dataset.labelOpen) ?? "";
         document.body.style.overflow = open ? "hidden" : "";
       });
 

@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+import { getLangFromUrl } from "../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+
+const copy = {
+  en: {
+    title: "Privacy Policy",
+    description:
+      "How TwinBuilt Studio collects and uses information from contact and consultation requests. This page is marked for legal review before launch.",
+    heroDescription: "This wording is a working draft for client and legal review before launch.",
+    toConfirm: "CONTENT TO CONFIRM · legal review required",
+    collectTitle: "Information we collect",
+    collectBody:
+      "Contact and consultation forms may collect your name, email address, organization, selected service, project or building context, preferred meeting format, preferred time ranges, and any additional questions you choose to share.",
+    processTitle: "How responses are processed",
+    processBody: `Form responses are processed through Google Forms and stored in Google Sheets associated with TwinBuilt Studio. Email sent to ${site.email} is handled through ordinary email.`,
+    whyTitle: "Why we collect it",
+    whyBody:
+      "We use this information to respond to inquiries, assess whether a consultation is a fit, and confirm meeting details. We do not sell this information.",
+    correctionTitle: "Correction or deletion",
+    correctionBody: "You may request correction or deletion of information you have submitted by emailing",
+    contactTitle: "Contact",
+  },
+  fr: {
+    title: "Politique de confidentialité",
+    description:
+      "Comment TwinBuilt Studio recueille et utilise les renseignements transmis dans les demandes de contact et de consultation. Cette page doit faire l'objet d'une révision juridique avant la mise en ligne.",
+    heroDescription:
+      "Ce texte est une version de travail qui fera l'objet d'une révision par TwinBuilt Studio et d'une révision juridique avant la mise en ligne.",
+    toConfirm: "CONTENU À CONFIRMER · révision juridique requise",
+    collectTitle: "Renseignements recueillis",
+    collectBody:
+      "Les formulaires de contact et de consultation peuvent recueillir votre nom, votre adresse courriel, votre organisation, le service choisi, le contexte de votre projet ou de votre bâtiment, le format de rencontre souhaité, vos plages horaires préférées et toute autre question que vous choisissez de nous transmettre.",
+    processTitle: "Traitement des réponses",
+    processBody: `Les réponses aux formulaires sont traitées au moyen de Google Forms et conservées dans Google Sheets, dans des comptes associés à TwinBuilt Studio. Les courriels envoyés à ${site.email} sont traités par messagerie électronique ordinaire.`,
+    whyTitle: "Pourquoi nous recueillons ces renseignements",
+    whyBody:
+      "Nous utilisons ces renseignements pour répondre aux demandes, évaluer si une consultation convient et confirmer les détails des rencontres. Nous ne vendons pas ces renseignements.",
+    correctionTitle: "Correction ou suppression",
+    correctionBody:
+      "Vous pouvez demander la correction ou la suppression des renseignements que vous avez transmis en écrivant à",
+    contactTitle: "Contact",
+  },
+}[lang];
+---
+
+<BaseLayout title={copy.title} description={copy.description}>
+  <PageHero title={copy.title} description={copy.heroDescription} />
+
+  <article class="section-pad bg-white-soft">
+    <div class="prose-like mx-auto max-w-3xl px-6 text-[1.15rem] leading-relaxed text-ink/90 md:px-10">
+      <p class="text-[0.8rem] uppercase tracking-[0.14em] text-charcoal/60">{copy.toConfirm}</p>
+      <h2 class="mt-10 text-[2rem] text-charcoal">{copy.collectTitle}</h2>
+      <p class="mt-4">{copy.collectBody}</p>
+      <h2 class="mt-10 text-[2rem] text-charcoal">{copy.processTitle}</h2>
+      <p class="mt-4">{copy.processBody}</p>
+      <h2 class="mt-10 text-[2rem] text-charcoal">{copy.whyTitle}</h2>
+      <p class="mt-4">{copy.whyBody}</p>
+      <h2 class="mt-10 text-[2rem] text-charcoal">{copy.correctionTitle}</h2>
+      <p class="mt-4">
+        {copy.correctionBody}
+        <a class="underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <h2 class="mt-10 text-[2rem] text-charcoal">{copy.contactTitle}</h2>
+      <p class="mt-4">
+        TwinBuilt Studio, {site.principal}, {site.email}.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

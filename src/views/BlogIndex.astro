@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BlogCard from "../components/BlogCard.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import { formatDate, getLangFromUrl, localePath, splitEntryId } from "../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+
+const copy = {
+  en: {
+    title: "Blog",
+    description:
+      "Articles from TwinBuilt Studio on urban building energy modeling, AI in energy analytics, and building decarbonization.",
+    heroTitle: "Insights",
+    heroDescription: "Short articles on urban energy, retrofit strategy, and data-informed climate decisions.",
+    heroAlt: "Abstract analytics graphic for the blog index",
+    empty: "No articles are published yet.",
+  },
+  fr: {
+    title: "Blogue",
+    description:
+      "Articles de TwinBuilt Studio sur la modélisation énergétique des bâtiments urbains, l'IA en analyse énergétique et la décarbonation des bâtiments.",
+    heroTitle: "Réflexions",
+    heroDescription:
+      "De courts articles sur l'énergie urbaine, les stratégies de rénovation et les décisions climatiques éclairées par les données.",
+    heroAlt: "Graphique analytique abstrait pour la page du blogue",
+    empty: "Aucun article n'est encore publié.",
+  },
+}[lang];
+
+const posts = (await getCollection("blog"))
+  .filter((post) => splitEntryId(post.id).lang === lang)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title={copy.title} description={copy.description}>
+  <PageHero
+    title={copy.heroTitle}
+    description={copy.heroDescription}
+    image="/images/analytics.svg"
+    imageAlt={copy.heroAlt}
+  />
+
+  <section class="section-pad bg-white-soft">
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-2 md:px-10 lg:grid-cols-3">
+      {posts.length === 0 ? (
+        <p class="text-ink/70">{copy.empty}</p>
+      ) : (
+        posts.map((post) => (
+          <Reveal>
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              href={localePath(`/blog/${splitEntryId(post.id).slug}/`, lang)}
+              image={post.data.heroImage}
+              imageAlt={post.data.heroAlt}
+              date={formatDate(post.data.pubDate, lang, "short")}
+              minutes={post.data.minutes}
+              author={post.data.author}
+            />
+          </Reveal>
+        ))
+      )}
+    </div>
+  </section>
+</BaseLayout>

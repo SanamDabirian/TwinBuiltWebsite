@@ -1,5 +1,8 @@
 ---
 import Button from "./Button.astro";
+import { getLangFromUrl, useTranslations } from "../i18n";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 
 interface Props {
   title: string;
@@ -20,7 +23,7 @@ const { title, duration, price, description, href } = Astro.props;
   <p class="editorial mt-5 flex-1 text-[1.2rem] leading-snug text-ink/80">{description}</p>
   <div class="mt-8">
     <Button href={href} tone="light" newTab>
-      Request this consultation
+      {t.requestConsultation}
     </Button>
   </div>
 </article>

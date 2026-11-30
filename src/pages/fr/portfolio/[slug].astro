@@ -1,0 +1,12 @@
+---
+import PortfolioStudy from "../../../views/PortfolioStudy.astro";
+import { portfolioPaths } from "../../../i18n/content";
+
+export function getStaticPaths() {
+  return portfolioPaths("fr");
+}
+
+const { study } = Astro.props;
+---
+
+<PortfolioStudy study={study} />

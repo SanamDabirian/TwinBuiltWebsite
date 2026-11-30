@@ -1,0 +1,265 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Reveal from "../components/Reveal.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CityNetwork from "../components/graphics/CityNetwork.astro";
+import GridPattern from "../components/graphics/GridPattern.astro";
+import HeroSkyline from "../components/graphics/HeroSkyline.astro";
+import IconMark from "../components/graphics/IconMark.astro";
+import WindField from "../components/graphics/WindField.astro";
+import { site } from "../data/site";
+import { getLangFromUrl, localePath, useTranslations } from "../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+const ui = useTranslations(lang);
+
+const copy = {
+  en: {
+    heroBody:
+      "Welcome to TwinBuilt Studio, your partner in advancing sustainable urban development. We specialize in transforming complex energy data into actionable insights for municipalities and organizations pursuing net-zero goals.",
+    heroCta: "Start your journey",
+    aboutEyebrow: "About TwinBuilt Studio",
+    aboutTitle: "ABOUT TWINBUILT STUDIO",
+    aboutP1:
+      "At TwinBuilt Studio, we are passionate about building a sustainable future. Our mission is to empower cities and organizations with innovative solutions in Urban Building Energy Modeling and data-driven analytics to drive decarbonization.",
+    aboutP2:
+      "We combine engineering, sustainability, and digital technologies to deliver customized strategies that meet the unique needs of every client.",
+    learnMore: "Learn more",
+    servicesEyebrow: "Our services",
+    servicesTitle: "OUR SERVICES",
+    servicesSub: "Customized Consulting Solutions",
+    servicesBody: "Explore our comprehensive services designed to support your sustainability goals.",
+    services: [
+      {
+        title: "Urban Building Energy Modeling",
+        body: "Our UBEM services provide detailed analyses of energy use in urban environments, helping cities and campuses identify efficiency opportunities and plan retrofit initiatives.",
+        iconAlt: "Urban building energy modeling icon",
+      },
+      {
+        title: "Digital Twin Integration",
+        body: "Leverage our expertise in digital twin technology to create virtual models of buildings and districts that support smarter operational decisions.",
+        iconAlt: "Digital twin integration icon",
+      },
+      {
+        title: "Decarbonization Strategies",
+        body: "We specialize in developing actionable retrofit strategies that minimize carbon footprints while enhancing building performance and structural resilience.",
+        iconAlt: "Decarbonization strategies icon",
+      },
+      {
+        title: "Data-Driven Decision Support",
+        body: "Utilize our advanced data analytics to make informed decisions that accelerate progress toward net-zero targets.",
+        iconAlt: "Data-driven decision support icon",
+      },
+    ],
+    processTitle: "OUR PROCESS",
+    processBody:
+      "Our consulting process is designed to yield impactful results. We employ a collaborative approach at every stage.",
+    steps: [
+      {
+        title: "Assessing Your Needs",
+        body: "We begin by conducting a thorough assessment of your current energy landscape and sustainability goals.",
+      },
+      {
+        title: "Collaborative Strategy Development",
+        body: "Our team works closely with you to develop customized strategies tailored to your context.",
+      },
+      {
+        title: "Ongoing Support and Evaluation",
+        body: "We provide continuous support and track your progress toward net-zero targets.",
+      },
+    ],
+    contactEyebrow: "Get in touch",
+    contactTitle: "CONTACT US",
+    contactBody:
+      "We invite you to reach out with any inquiries or to discuss how we can assist your organization's sustainability journey.",
+  },
+  fr: {
+    heroBody:
+      "Bienvenue chez TwinBuilt Studio, votre partenaire pour un développement urbain durable. Nous transformons des données énergétiques complexes en informations concrètes pour les municipalités et les organisations qui visent la carboneutralité.",
+    heroCta: "Commencer",
+    aboutEyebrow: "À propos de TwinBuilt Studio",
+    aboutTitle: "À PROPOS DE TWINBUILT STUDIO",
+    aboutP1:
+      "Chez TwinBuilt Studio, nous avons à cœur de bâtir un avenir durable. Notre mission est d'outiller les villes et les organisations grâce à des solutions novatrices en modélisation énergétique des bâtiments urbains et en analyse de données, afin d'accélérer la décarbonation.",
+    aboutP2:
+      "Nous conjuguons ingénierie, développement durable et technologies numériques pour proposer des stratégies sur mesure, adaptées aux besoins propres à chaque client.",
+    learnMore: "En savoir plus",
+    servicesEyebrow: "Nos services",
+    servicesTitle: "NOS SERVICES",
+    servicesSub: "Des services-conseils sur mesure",
+    servicesBody: "Découvrez nos services complets, conçus pour soutenir vos objectifs de développement durable.",
+    services: [
+      {
+        title: "Modélisation énergétique des bâtiments urbains",
+        body: "Nos services de modélisation énergétique urbaine (UBEM) offrent des analyses détaillées de la consommation d'énergie en milieu urbain, afin d'aider les villes et les campus à cerner les possibilités d'efficacité et à planifier leurs projets de rénovation.",
+        iconAlt: "Icône de modélisation énergétique des bâtiments urbains",
+      },
+      {
+        title: "Intégration de jumeaux numériques",
+        body: "Tirez parti de notre expertise en jumeaux numériques pour créer des modèles virtuels de bâtiments et de quartiers qui favorisent des décisions opérationnelles plus éclairées.",
+        iconAlt: "Icône d'intégration de jumeaux numériques",
+      },
+      {
+        title: "Stratégies de décarbonation",
+        body: "Nous élaborons des stratégies de rénovation concrètes qui réduisent l'empreinte carbone tout en améliorant la performance et la résilience des bâtiments.",
+        iconAlt: "Icône des stratégies de décarbonation",
+      },
+      {
+        title: "Aide à la décision fondée sur les données",
+        body: "Appuyez-vous sur nos analyses de données avancées pour prendre des décisions éclairées et progresser plus rapidement vers vos cibles de carboneutralité.",
+        iconAlt: "Icône d'aide à la décision fondée sur les données",
+      },
+    ],
+    processTitle: "NOTRE DÉMARCHE",
+    processBody:
+      "Notre démarche-conseil vise des résultats concrets. Nous privilégions la collaboration à chaque étape.",
+    steps: [
+      {
+        title: "Évaluation de vos besoins",
+        body: "Nous commençons par une évaluation approfondie de votre situation énergétique actuelle et de vos objectifs de développement durable.",
+      },
+      {
+        title: "Élaboration concertée de la stratégie",
+        body: "Notre équipe travaille étroitement avec vous pour élaborer des stratégies adaptées à votre contexte.",
+      },
+      {
+        title: "Accompagnement et suivi continus",
+        body: "Nous offrons un soutien continu et suivons vos progrès vers vos cibles de carboneutralité.",
+      },
+    ],
+    contactEyebrow: "Nous joindre",
+    contactTitle: "COMMUNIQUEZ AVEC NOUS",
+    contactBody:
+      "N'hésitez pas à nous écrire pour toute question ou pour discuter de la façon dont nous pouvons accompagner votre organisation dans sa démarche de développement durable.",
+  },
+}[lang];
+
+const serviceIcons = [
+  { iconSrc: "/images/services/energy-battery.svg", iconZoom: 1 },
+  { iconSrc: "/images/services/city.svg", iconZoom: 1.65 },
+  { iconSrc: "/images/services/co2.svg", iconZoom: 1.3 },
+  { iconSrc: "/images/services/decision.svg", iconZoom: 1.65 },
+];
+const services = copy.services.map((service, i) => ({ ...service, ...serviceIcons[i] }));
+
+const stepIcons = ["assess", "strategy", "support"] as const;
+const steps = copy.steps.map((step, i) => ({ ...step, icon: stepIcons[i] }));
+---
+
+<BaseLayout
+  title={site.name}
+  description={ui.description}
+  image="/images/og-default.svg"
+>
+  <section class="relative isolate min-h-[92vh] overflow-hidden bg-deep">
+    <HeroSkyline class="absolute inset-0 h-full w-full object-cover" />
+    <GridPattern class="pointer-events-none absolute inset-0 h-full w-full text-mint opacity-20" />
+    <div class="absolute inset-0 bg-gradient-to-r from-deep/80 via-deep/55 to-deep/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-deep via-transparent to-transparent"></div>
+    <div class="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-6 pb-24 pt-32 md:px-10">
+      <Reveal>
+        <h1 class="max-w-5xl text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[1.05] text-mint">
+          {ui.tagline}
+        </h1>
+        <p class="editorial mt-8 max-w-3xl text-[clamp(1.15rem,2.1vw,1.5rem)] text-mint/90">
+          {copy.heroBody}
+        </p>
+        <div class="mt-10">
+          <Button href={localePath("/book-online/", lang)}>{copy.heroCta}</Button>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section-pad relative overflow-hidden bg-charcoal">
+    <GridPattern class="pointer-events-none absolute inset-0 h-full w-full text-mint opacity-10" />
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:px-10">
+      <Reveal>
+        <SectionHeading eyebrow={copy.aboutEyebrow} title={copy.aboutTitle}>
+          <p>{copy.aboutP1}</p>
+          <p class="mt-4">{copy.aboutP2}</p>
+        </SectionHeading>
+        <div class="mt-10">
+          <Button href={localePath("/about/", lang)}>{copy.learnMore}</Button>
+        </div>
+      </Reveal>
+      <Reveal>
+        <div class="overflow-hidden rounded-[0.75rem] border border-mint/15">
+          <CityNetwork class="h-[320px] w-full md:h-[380px]" />
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section-pad bg-deep">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <Reveal>
+        <SectionHeading eyebrow={copy.servicesEyebrow} title={copy.servicesTitle}>
+          <p>{copy.servicesSub}</p>
+          <p class="mt-4 text-[clamp(1.05rem,1.8vw,1.25rem)]">{copy.servicesBody}</p>
+        </SectionHeading>
+      </Reveal>
+      <div class="mt-14 grid gap-6 md:grid-cols-2 md:items-stretch">
+        {services.map((service) => (
+          <Reveal class="h-full">
+            <ServiceCard
+              title={service.title}
+              body={service.body}
+              iconSrc={service.iconSrc}
+              iconAlt={service.iconAlt}
+              iconZoom={service.iconZoom}
+            />
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-sage">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <Reveal>
+        <SectionHeading tone="light" title={copy.processTitle}>
+          <p>{copy.processBody}</p>
+        </SectionHeading>
+      </Reveal>
+      <ol class="mt-14 grid gap-10 md:grid-cols-3">
+        {steps.map((step, index) => (
+          <li>
+            <Reveal>
+              <IconMark name={step.icon} />
+              <p class="mt-5 font-ui text-[0.72rem] uppercase tracking-[0.2em] text-charcoal/70">
+                0{index + 1}
+              </p>
+              <h3 class="mt-4 text-[clamp(1.5rem,2.2vw,1.95rem)] text-charcoal">{step.title}</h3>
+              <p class="editorial mt-4 text-[1.15rem] leading-relaxed text-ink/85">{step.body}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad overflow-hidden bg-mint">
+    <div class="mx-auto grid max-w-6xl items-stretch gap-0 px-6 md:grid-cols-2 md:px-10">
+      <Reveal>
+        <div class="max-w-md pr-4 md:pr-10">
+          <SectionHeading tone="light" eyebrow={copy.contactEyebrow} title={copy.contactTitle}>
+            <p>{copy.contactBody}</p>
+          </SectionHeading>
+          <p class="editorial mt-8 text-[1.25rem] text-ink">
+            {site.principal}<br />
+            <a class="underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <div class="mt-10">
+            <Button href={localePath("/contact/", lang)} tone="light">{ui.contactCta}</Button>
+          </div>
+        </div>
+      </Reveal>
+      <div class="mt-12 overflow-hidden rounded-[0.75rem] md:mt-0">
+        <WindField class="h-[280px] w-full md:h-full md:min-h-[360px]" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

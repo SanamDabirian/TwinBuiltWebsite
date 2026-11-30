@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Reveal from "../components/Reveal.astro";
+import CityNetwork from "../components/graphics/CityNetwork.astro";
+import { site } from "../data/site";
+import { getLangFromUrl } from "../i18n";
+
+const lang = getLangFromUrl(Astro.url);
+
+const copy = {
+  en: {
+    title: "About",
+    description:
+      "TwinBuilt Studio advances urban sustainability through urban building energy modeling and building decarbonization consulting led by Dr. Sanam Dabirian.",
+    heroTitle: "TRANSFORMING URBAN SUSTAINABILITY",
+    heroDescription:
+      "Dedicated to advancing urban sustainability through innovative consulting in Urban Building Energy Modeling (UBEM) and building decarbonization.",
+    heroAlt: "Architectural interior light used as a placeholder for the about page",
+    intro1:
+      "TwinBuilt Studio helps municipalities, building owners, campuses, and organizations pursue net-zero goals and foster more sustainable urban environments through data-driven approaches.",
+    intro2:
+      "Our core mission is to empower clients with the tools and strategies necessary to make informed decisions for a sustainable future.",
+    whoTitle: "Who we serve",
+    clients: [
+      { label: "Municipalities", iconAlt: "Municipality icon" },
+      { label: "Building owners", iconAlt: "Building owner icon" },
+      { label: "Campuses and universities", iconAlt: "University campus icon" },
+      { label: "Public organizations", iconAlt: "Public organization icon" },
+      { label: "Private organizations pursuing net-zero goals", iconAlt: "Private organization icon" },
+    ],
+    approachTitle: "Our approach",
+    approachBody:
+      "The practice combines engineering, artificial intelligence, digital twins, building energy analysis, and data-driven decision support. The aim is scalable solutions that facilitate smarter decision-making for cities, campuses, and buildings.",
+    principalTitle: "Principal",
+    principalBody: `${site.principal} is the principal of TwinBuilt Studio. Additional biographical details, academic appointments, and selected publications will be added when confirmed.`,
+    toConfirm: "CONTENT TO CONFIRM: credentials, photo, and long-form biography",
+  },
+  fr: {
+    title: "À propos",
+    description:
+      "TwinBuilt Studio fait progresser la durabilité urbaine grâce à des services-conseils en modélisation énergétique des bâtiments urbains et en décarbonation des bâtiments, sous la direction de Sanam Dabirian, Ph. D.",
+    heroTitle: "TRANSFORMER LA DURABILITÉ URBAINE",
+    heroDescription:
+      "Au service de la durabilité urbaine grâce à des services-conseils novateurs en modélisation énergétique des bâtiments urbains (UBEM) et en décarbonation des bâtiments.",
+    heroAlt: "Lumière dans un intérieur architectural, image provisoire de la page À propos",
+    intro1:
+      "TwinBuilt Studio aide les municipalités, les propriétaires immobiliers, les campus et les organisations à atteindre leurs objectifs de carboneutralité et à créer des milieux urbains plus durables grâce à des approches fondées sur les données.",
+    intro2:
+      "Notre mission première est de donner à nos clients les outils et les stratégies nécessaires pour prendre des décisions éclairées en vue d'un avenir durable.",
+    whoTitle: "Notre clientèle",
+    clients: [
+      { label: "Municipalités", iconAlt: "Icône de municipalité" },
+      { label: "Propriétaires immobiliers", iconAlt: "Icône de propriétaire immobilier" },
+      { label: "Campus et universités", iconAlt: "Icône de campus universitaire" },
+      { label: "Organismes publics", iconAlt: "Icône d'organisme public" },
+      {
+        label: "Organisations privées visant la carboneutralité",
+        iconAlt: "Icône d'organisation privée",
+      },
+    ],
+    approachTitle: "Notre approche",
+    approachBody:
+      "Notre pratique conjugue ingénierie, intelligence artificielle, jumeaux numériques, analyse énergétique des bâtiments et aide à la décision fondée sur les données. Nous visons des solutions évolutives qui favorisent des décisions plus éclairées pour les villes, les campus et les bâtiments.",
+    principalTitle: "Direction",
+    principalBody: `Sanam Dabirian, Ph. D., dirige TwinBuilt Studio. Des renseignements biographiques supplémentaires, les affiliations universitaires et une sélection de publications seront ajoutés une fois confirmés.`,
+    toConfirm: "CONTENU À CONFIRMER : titres et qualifications, photo et biographie détaillée",
+  },
+}[lang];
+
+const clientIcons = [
+  "/images/municipality.svg",
+  "/images/hotel.svg",
+  "/images/university.svg",
+  "/images/public.svg",
+  "/images/owners.svg",
+];
+const clients = copy.clients.map((client, i) => ({ ...client, iconSrc: clientIcons[i] }));
+---
+
+<BaseLayout title={copy.title} description={copy.description}>
+  <PageHero
+    title={copy.heroTitle}
+    description={copy.heroDescription}
+    image="/images/interior-light.svg"
+    imageAlt={copy.heroAlt}
+  />
+
+  <section class="section-pad bg-white-soft">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:px-10">
+      <Reveal>
+        <p class="editorial text-[clamp(1.15rem,2vw,1.45rem)] leading-relaxed text-ink/90">{copy.intro1}</p>
+        <p class="editorial mt-8 text-[clamp(1.1rem,1.9vw,1.35rem)] leading-relaxed text-ink/85">{copy.intro2}</p>
+      </Reveal>
+      <Reveal>
+        <div class="overflow-hidden rounded-[0.75rem] border border-charcoal/10">
+          <CityNetwork class="h-[280px] w-full md:h-[340px]" />
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section-pad bg-charcoal text-mint">
+    <div class="mx-auto max-w-6xl px-6 md:px-10">
+      <Reveal>
+        <h2 class="text-[clamp(2rem,4vw,3.4rem)]">{copy.whoTitle}</h2>
+        <ul class="mt-10 grid gap-4 md:grid-cols-2">
+          {clients.map((item) => (
+            <li class="flex items-center gap-4 border-b border-mint/20 py-4">
+              <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
+                <img
+                  src={item.iconSrc}
+                  alt={item.iconAlt}
+                  class="h-[72%] w-[72%] object-contain"
+                  width="64"
+                  height="64"
+                />
+              </div>
+              <span class="editorial text-[1.2rem]">{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section-pad bg-sage">
+    <div class="mx-auto max-w-4xl px-6 md:px-10">
+      <Reveal>
+        <h2 class="text-[clamp(2rem,4vw,3.4rem)] text-charcoal">{copy.approachTitle}</h2>
+        <p class="editorial mt-8 text-[clamp(1.2rem,2.2vw,1.65rem)] leading-snug text-ink/85">{copy.approachBody}</p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white-soft">
+    <div class="mx-auto max-w-4xl px-6 md:px-10">
+      <Reveal>
+        <h2 class="text-[clamp(2rem,4vw,3.4rem)] text-charcoal">{copy.principalTitle}</h2>
+        <p class="editorial mt-8 text-[clamp(1.2rem,2.2vw,1.65rem)] leading-snug text-ink/85">{copy.principalBody}</p>
+        <p class="mt-6 text-[0.85rem] uppercase tracking-[0.14em] text-charcoal/60">{copy.toConfirm}</p>
+      </Reveal>
+    </div>
+  </section>
+</BaseLayout>

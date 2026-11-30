@@ -9,13 +9,6 @@ export const site = {
     "TwinBuilt Studio helps municipalities and organizations pursue net-zero goals through urban building energy modeling, digital twins, retrofit analysis, and data-driven decarbonization strategy.",
 } as const;
 
-export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about/", label: "About" },
-  { href: "/portfolio/", label: "Portfolio" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/book-online/", label: "Book Online" },
-  { href: "/contact/", label: "Contact" },
-] as const;
+// Navigation links and translated taglines live in src/i18n/index.ts.
 
 export const defaultOgImage = "/images/og-default.png";

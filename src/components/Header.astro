@@ -1,9 +1,15 @@
 ---
 import Logo from "./Logo.astro";
-import { navLinks, site } from "../data/site";
+import { site } from "../data/site";
+import { getLangFromUrl, getNavLinks, languages, localePath, useTranslations } from "../i18n";
 import { isCurrentPath } from "../utils/paths";
 
 const pathname = Astro.url.pathname;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const navLinks = getNavLinks(lang);
+const otherLang = lang === "en" ? "fr" : "en";
+const switchHref = localePath(pathname, otherLang);
 ---
 
 <header
@@ -11,32 +17,48 @@ const pathname = Astro.url.pathname;
   class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-charcoal/92 text-mint backdrop-blur-sm transition-colors duration-300"
 >
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3 md:px-10">
-    <a href="/" class="flex min-w-0 shrink items-center" aria-label={`${site.name} home`}>
+    <a href={localePath("/", lang)} class="flex min-w-0 shrink items-center" aria-label={`${site.name} ${t.homeLabel}`}>
       <Logo variant="header" />
     </a>
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
-      {navLinks.map((link) => (
+    <div class="flex items-center gap-7">
+      <nav class="hidden items-center gap-7 lg:flex" aria-label={t.primaryNav}>
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              "text-[0.72rem] uppercase tracking-[0.16em] transition-opacity duration-300 hover:opacity-100",
+              isCurrentPath(pathname, link.href) ? "opacity-100" : "opacity-70",
+            ]}
+            aria-current={isCurrentPath(pathname, link.href) ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div class="flex items-center gap-3">
         <a
-          href={link.href}
-          class:list={[
-            "text-[0.72rem] uppercase tracking-[0.16em] transition-opacity duration-300 hover:opacity-100",
-            isCurrentPath(pathname, link.href) ? "opacity-100" : "opacity-70",
-          ]}
-          aria-current={isCurrentPath(pathname, link.href) ? "page" : undefined}
+          href={switchHref}
+          hreflang={languages[otherLang].hreflang}
+          lang={otherLang}
+          aria-label={t.switchLabel}
+          title={t.switchLabel}
+          class="inline-flex items-center justify-center rounded-[5px] border border-mint/40 px-3 py-2 text-[0.68rem] uppercase tracking-[0.16em] transition-colors duration-300 hover:bg-mint hover:text-charcoal"
         >
-          {link.label}
+          {languages[otherLang].short}
         </a>
-      ))}
-    </nav>
-    <button
-      type="button"
-      class="inline-flex items-center justify-center rounded-[5px] border border-mint/40 px-3 py-2 text-[0.68rem] uppercase tracking-[0.16em] lg:hidden"
-      data-menu-toggle
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-    >
-      Menu
-    </button>
+        <button
+          type="button"
+          class="inline-flex items-center justify-center rounded-[5px] border border-mint/40 px-3 py-2 text-[0.68rem] uppercase tracking-[0.16em] lg:hidden"
+          data-menu-toggle
+          data-label-open={t.menu}
+          data-label-close={t.close}
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          {t.menu}
+        </button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -46,7 +68,7 @@ const pathname = Astro.url.pathname;
   data-mobile-nav
   role="dialog"
   aria-modal="true"
-  aria-label="Mobile navigation"
+  aria-label={t.mobileNav}
 >
   <nav class="flex flex-col gap-6">
     {navLinks.map((link) => (
@@ -58,5 +80,13 @@ const pathname = Astro.url.pathname;
         {link.label}
       </a>
     ))}
+    <a
+      href={switchHref}
+      hreflang={languages[otherLang].hreflang}
+      lang={otherLang}
+      class="mt-4 text-[0.9rem] uppercase tracking-[0.16em] text-mint/80"
+    >
+      {languages[otherLang].label}
+    </a>
   </nav>
 </div>
