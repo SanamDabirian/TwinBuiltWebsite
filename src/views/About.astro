@@ -33,7 +33,14 @@ const copy = {
     approachBody:
       "The practice combines engineering, artificial intelligence, digital twins, building energy analysis, and data-driven decision support. The aim is scalable solutions that facilitate smarter decision-making for cities, campuses, and buildings.",
     principalTitle: "Principal",
-    principalBody: `${site.principal} is the principal of TwinBuilt Studio.`,
+    principalBody: [
+      `${site.principal} is a building scientist, engineer, researcher, and innovation leader with over 20 years of experience in the built environment, building performance, sustainability, and technical program management.`,
+      "She holds a PhD in Building Engineering from Concordia University and a Project Management Professional (PMP®) certification. Her expertise spans urban building energy modeling (UBEM), digital twins, physics-informed AI, occupant-centric modeling, building decarbonization, retrofit optimization, and climate resilience.",
+      "Throughout her career, Sanam has led multidisciplinary research and innovation initiatives, collaborating with academic institutions, industry partners, and public-sector organizations to translate advanced research into practical, scalable solutions.",
+      "She founded TwinBuilt Studio to bridge the gap between building science, digital innovation, and real-world decision-making. By integrating engineering expertise, computational modeling, artificial intelligence, and data analytics, she helps building owners, developers, municipalities, and organizations make informed decisions about building performance, retrofit investments, and long-term decarbonization strategies.",
+      "Her vision extends beyond conventional sustainability toward a regenerative built environment—one that is intelligent, adaptive, resilient, and responsive to both human and environmental needs.",
+      "She believes the true value of technology lies not in the complexity of its models, but in the quality of the decisions it enables and the measurable impact it creates.",
+    ],
   },
   fr: {
     title: "À propos",
@@ -62,7 +69,14 @@ const copy = {
     approachBody:
       "Notre pratique conjugue ingénierie, intelligence artificielle, jumeaux numériques, analyse énergétique des bâtiments et aide à la décision fondée sur les données. Nous visons des solutions évolutives qui favorisent des décisions plus éclairées pour les villes, les campus et les bâtiments.",
     principalTitle: "Direction",
-    principalBody: `Sanam Dabirian, Ph. D., dirige TwinBuilt Studio.`,
+    principalBody: [
+      "Sanam Dabirian, Ph. D., est scientifique du bâtiment, ingénieure, chercheuse et leader en innovation. Elle cumule plus de 20 ans d'expérience dans le domaine de l'environnement bâti, de la performance des bâtiments, du développement durable et de la gestion de programmes techniques.",
+      "Elle est titulaire d'un doctorat en génie du bâtiment de l'Université Concordia et de la certification Project Management Professional (PMP®). Son expertise couvre la modélisation énergétique des bâtiments urbains (UBEM), les jumeaux numériques, l'IA guidée par la physique, la modélisation centrée sur les occupants, la décarbonation des bâtiments, l'optimisation des rénovations et la résilience climatique.",
+      "Tout au long de sa carrière, Sanam a dirigé des initiatives multidisciplinaires de recherche et d'innovation, en collaboration avec des établissements d'enseignement, des partenaires industriels et des organismes publics, afin de transformer la recherche de pointe en solutions concrètes et évolutives.",
+      "Elle a fondé TwinBuilt Studio pour rapprocher la science du bâtiment, l'innovation numérique et la prise de décision sur le terrain. En conjuguant expertise en ingénierie, modélisation numérique, intelligence artificielle et analyse de données, elle aide les propriétaires immobiliers, les promoteurs, les municipalités et les organisations à prendre des décisions éclairées sur la performance des bâtiments, les investissements en rénovation et les stratégies de décarbonation à long terme.",
+      "Sa vision va au-delà du développement durable conventionnel et vise un environnement bâti régénératif : intelligent, adaptatif, résilient et à l'écoute des besoins humains comme environnementaux.",
+      "Elle est convaincue que la véritable valeur de la technologie ne réside pas dans la complexité de ses modèles, mais dans la qualité des décisions qu'elle permet de prendre et dans l'impact mesurable qu'elle produit.",
+    ],
   },
 }[lang];
 
@@ -135,7 +149,11 @@ const clients = copy.clients.map((client, i) => ({ ...client, iconSrc: clientIco
     <div class="mx-auto max-w-4xl px-6 md:px-10">
       <Reveal>
         <h2 class="text-[clamp(2rem,4vw,3.4rem)] text-charcoal">{copy.principalTitle}</h2>
-        <p class="editorial mt-8 text-[clamp(1.2rem,2.2vw,1.65rem)] leading-snug text-ink/85">{copy.principalBody}</p>      </Reveal>
+        {copy.principalBody.map((paragraph, i) => (
+          <p class:list={["editorial text-[clamp(1.15rem,2vw,1.45rem)] leading-relaxed text-ink/85", i === 0 ? "mt-8" : "mt-6"]}>
+            {paragraph}
+          </p>
+        ))}      </Reveal>
     </div>
   </section>
 </BaseLayout>
